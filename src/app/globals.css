@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer utilities {
+  /* Tipografía personalizada */
+  .text-h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold leading-tight;
+  }
+  
+  .text-h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold leading-tight;
+  }
+  
+  .text-h3 {
+    @apply text-2xl md:text-3xl font-semibold leading-snug;
+  }
+  
+  .text-h4 {
+    @apply text-xl md:text-2xl font-semibold leading-snug;
+  }
+  
+  .text-subtitle {
+    @apply text-lg md:text-xl text-gray-600 leading-relaxed;
+  }
+  
+  .text-body {
+    @apply text-base leading-relaxed;
+  }
+  
+  .text-caption {
+    @apply text-sm text-gray-500;
+  }
+}
+
+@layer components {
+  /* Botón hamburguesa móvil */
+  .mobile-menu-button {
+    @apply inline-flex items-center justify-center p-3 rounded-lg;
+    @apply text-gray-800 hover:text-pink-600 hover:bg-pink-50;
+    @apply focus:outline-none focus:ring-2 focus:ring-pink-500;
+    @apply transition-all duration-200 bg-white border border-gray-200;
+    @apply cursor-pointer active:bg-pink-100 shadow-sm;
+    @apply w-10 h-10;
+  }
+  
+  .mobile-menu-button svg {
+    @apply w-6 h-6;
+  }
+}
